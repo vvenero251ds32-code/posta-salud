@@ -32,7 +32,7 @@
     </form>
 
     <p><a href="{{ route('personal-medico.create') }}" role="button">
-        + Registrar profesional</a></p>
+        + Nuevo médico</a></p>
 
     <table>
         <thead>
