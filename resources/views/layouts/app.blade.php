@@ -13,12 +13,17 @@
 
     .estado-activo   { background: #e6f2ea; color: #2f7d52; }
     .estado-inactivo { background: #f6e3e3; color: #b3261e; }
+
+    nav form   { margin: 0; }
+    nav button { margin: 0; padding: .35rem .9rem; }
 </style>
 </head>
 <body>
     <header class="container">
-        <nav>
-            <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
+    <nav>
+        <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
+
+        @auth
             <ul>
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
                 <li><a href="{{ route('pacientes.index') }}">Pacientes</a></li>
@@ -26,8 +31,19 @@
                 <li><a href="#">Citas</a></li>
                 <li><a href="#">Atenciones</a></li>
             </ul>
-        </nav>
-    </header>
+            <ul>
+                <li><small>{{ auth()->user()->name }}
+                    · {{ auth()->user()->nombreRol() }}</small></li>
+                <li>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="secondary outline">Salir</button>
+                    </form>
+                </li>
+            </ul>
+        @endauth
+    </nav>
+</header>
     <main class="container">
     @if (session('ok'))
         <article class="aviso-ok">{{ session('ok') }}</article>
