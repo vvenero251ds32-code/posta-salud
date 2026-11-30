@@ -25,4 +25,25 @@ Comando: php artisan migrate:fresh --seed
 | medico@posta.test    | personal_medico | password   |
 | recepcion@posta.test | recepcion       | password   |
 
+## Cuentas de prueba
+
+Todas las cuentas sembradas usan la contraseña `password`:
+
+| Rol | Correo | Contraseña |
+|-----|--------|------------|
+| Administrador | `admin@posta.test` | `password` |
+| Personal médico | `medico@posta.test` | `password` |
+| Recepción | `recepcion@posta.test` | `password` |
+
+## Matriz de permisos por rol
+
+| Acción | Administrador | Personal médico | Recepción | RF |
+|--------|:-------------:|:---------------:|:---------:|----|
+| Iniciar y cerrar sesión | ✔ | ✔ | ✔ | RF01 |
+| Listar y ver pacientes | ✔ | ✔ | ✔ | RF05 |
+| Registrar y editar pacientes | ✔ | ✖ | ✔ | RF04, RF06 |
+| Eliminar pacientes | ✔ | ✖ | ✖ | RF07 |
+| Gestionar personal médico | ✔ | ✖ | ✖ | RF08, RF09 |
+| Gestionar usuarios y roles | ✔ | ✖ | ✖ | RF02 |
+
 Autor: Vanessa Emma Venero La Rosa
