@@ -4,6 +4,7 @@ use App\Http\Controllers\PacienteController;
 use App\Http\Controllers\PersonalMedicoController;
 use App\Http\Controllers\SesionController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UsuarioController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SesionController::class, 'create'])
@@ -26,9 +27,14 @@ Route::middleware('auth')->group(function () {
         Route::resource('personal-medico', PersonalMedicoController::class)
             ->parameters(['personal-medico' => 'personalMedico'])
             ->except(['destroy']);
+
         Route::patch('personal-medico/{personalMedico}/estado',
             [PersonalMedicoController::class, 'cambiarEstado'])
             ->name('personal-medico.estado');
+
+        Route::resource('usuarios', UsuarioController::class)
+            ->parameters(['usuarios' => 'usuario'])
+            ->except(['show']);
     });
 
     // Administrador y recepción
